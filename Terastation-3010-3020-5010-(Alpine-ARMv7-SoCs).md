@@ -22,8 +22,12 @@ Warnings
 ## HDD Boot
 When Like with most Buffalo devices the bootloader scans the “Partition #1” on each drive looking for an ext3 filesystem with the appropriate boot files to load.
 
-The build process generates `rootfs.ext3` and `boot.ext3` 
+The build process generates `rootfs.ext3` and `boot.ext3` which can be written to a drive with appropriate partitions.
 
+These devices typically default to booting from NAND. You can temporarily make it boot from HDD by holding the FUNCTION button during boot.
 
+To make HDDBOOT the default permanently  
+
+## NAND Boot
 ```
 ```
