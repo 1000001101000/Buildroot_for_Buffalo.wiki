@@ -146,9 +146,9 @@ To make HDDBOOT the default permanently modify the bootorder variable in uboot:
 ```
 ALPINE_DB> printenv bootorder
 bootorder=ubiboot fastboot hddboot hddboot
-ALPINE_DB> setenv bootorder "hddboot customboot ubiboot fastboot"
+ALPINE_DB> setenv bootorder "hddboot ubiboot fastboot"
 ALPINE_DB> printenv bootorder                                    
-bootorder=hddboot customboot ubiboot fastboot
+bootorder=hddboot ubiboot fastboot
 ALPINE_DB> saveenv
 Saving Environment to SPI Flash...
 SF: Detected MX25U12835F with page size 256 Bytes, erase size 4 KiB, total 16 MiB
@@ -159,5 +159,29 @@ ALPINE_DB>
 ```
 
 ## NAND Boot
+Once you test out the image via HDDBOOT you can write it to the NAND and boot from it that way.
+
+First write the included `rootfs.ubi` to mtd5 (overwriting the recovery copy of the stock rootfs)
 ```
+# ubiformat /dev/mtd5 -f /boot/rootfs.ubi
+ubiformat: mtd5 (nand), size 868220928 bytes (828.0 MiB), 3312 eraseblocks of 262144 bytes (256.0 KiB), min. I/O size 4096 bytes
+libscan: scanning eraseblock 3311 -- 100 % complete  
+ubiformat: 3312 eraseblocks have valid erase counter, mean value is 4
+ubiformat: flashing eraseblock 1232 -- 100 % complete  
+ubiformat: formatting eraseblock 3311 -- 100 % complete
+```
+Then boot back into uboot and create a custom boot command:
+```
+ALPINE_DB> setenv customboot 'setenv boot_from ubi;run bootargsbnas;setenv bootargs ubi.mtd=5 root=ubi0 rootfstype=ubifs pci=pcie_bus_perf console=ttyS0,115200 panic=5 ${buffaloargs};setenv mtdparts mtdparts=nand_flash:196M(mask),828M(rootfs);ubi pa
+rt nand0,1;ubifsmount ubi0;ubifsload $loadaddr boot/${kernel_filename};ubifsload $loadaddr_dt boot/${dt_filename};fdt addr $loadaddr_dt;bootm $loadaddr - $fdtaddr'
+ALPINE_DB> printenv bootorder
+bootorder=hddboot ubiboot fastboot
+ALPINE_DB> setenv bootorder "hddboot customboot ubiboot fastboot"
+ALPINE_DB> printenv bootorder                                    
+bootorder=hddboot customboot ubiboot fastboot
+ALPINE_DB> saveenv
+Saving Environment to SPI Flash...
+SF: Detected MX25U12835F with page size 256 Bytes, erase size 4 KiB, total 16 MiB
+Erasing SPI flash...Writing to SPI flash...done
+Valid environment: 2
 ```
