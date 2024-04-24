@@ -75,6 +75,17 @@ Do you want to proceed? (Y/N): y
 OK; writing new GUID partition table (GPT) to /dev/sdc.
 The operation has completed successfully.
 ```
+```
+# dd if=output/images/boot.ext3 of=/dev/sdc1 bs=4k
+131072+0 records in
+131072+0 records out
+536870912 bytes (537 MB, 512 MiB) copied, 14.3461 s, 37.4 MB/s
+
+# dd if=output/images/rootfs.ext3 of=/dev/sdc2 bs=4k
+262144+0 records in
+262144+0 records out
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 28.7101 s, 37.4 MB/s
+```
 
 These devices typically default to booting from NAND. You can temporarily make it boot from HDD by holding the FUNCTION button during boot.
 
