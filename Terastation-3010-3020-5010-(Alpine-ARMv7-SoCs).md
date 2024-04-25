@@ -170,7 +170,7 @@ ubiformat: 3312 eraseblocks have valid erase counter, mean value is 4
 ubiformat: flashing eraseblock 1232 -- 100 % complete  
 ubiformat: formatting eraseblock 3311 -- 100 % complete
 ```
-Then boot back into uboot and create a custom boot command:
+Then boot back into uboot, create the custom boot command and put it after HDDBOOT in the boot order:
 ```
 ALPINE_DB> setenv customboot 'setenv boot_from ubi;run bootargsbnas;setenv bootargs ubi.mtd=5 root=ubi0 rootfstype=ubifs pci=pcie_bus_perf console=ttyS0,115200 panic=5 ${buffaloargs};setenv mtdparts mtdparts=nand_flash:196M(mask),828M(rootfs);ubi pa
 rt nand0,1;ubifsmount ubi0;ubifsload $loadaddr boot/${kernel_filename};ubifsload $loadaddr_dt boot/${dt_filename};fdt addr $loadaddr_dt;bootm $loadaddr - $fdtaddr'
@@ -185,3 +185,6 @@ SF: Detected MX25U12835F with page size 256 Bytes, erase size 4 KiB, total 16 Mi
 Erasing SPI flash...Writing to SPI flash...done
 Valid environment: 2
 ```
+Now you should be able to remove the boot drive and have it boot from the NAND.
+
+You can repeat these steps to update the image in the future.
