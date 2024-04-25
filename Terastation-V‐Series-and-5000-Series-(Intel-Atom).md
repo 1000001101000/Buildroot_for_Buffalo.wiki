@@ -1,1 +1,43 @@
 blank
+
+
+
+```
+# gdisk /dev/sdd
+GPT fdisk (gdisk) version 1.0.9
+
+Partition table scan:
+  MBR: protective
+  BSD: not present
+  APM: not present
+  GPT: present
+
+Found valid GPT with protective MBR; using GPT.
+
+Command (? for help): p
+Disk /dev/sdd: 250069680 sectors, 119.2 GiB
+Model:                 
+Sector size (logical/physical): 512/512 bytes
+Disk identifier (GUID): F0453292-0D1C-4DEF-806D-A50C9358F049
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 34, last usable sector is 2506718
+Partitions will be aligned on 2048-sector boundaries
+Total free space is 2014 sectors (1007.0 KiB)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1            2048          206847   100.0 MiB   8300  
+   2          206848         2506718   1.1 GiB     8300  
+
+Command (? for help): w
+Warning! Secondary header is placed too early on the disk! Do you want to
+correct this problem? (Y/N): y
+Have moved second header and partition table to correct location.
+
+Final checks complete. About to write GPT data. THIS WILL OVERWRITE EXISTING
+PARTITIONS!!
+
+Do you want to proceed? (Y/N): y
+OK; writing new GUID partition table (GPT) to /dev/sdd.
+The operation has completed successfully.
+```
