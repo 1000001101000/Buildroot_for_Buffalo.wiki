@@ -41,3 +41,16 @@ Do you want to proceed? (Y/N): y
 OK; writing new GUID partition table (GPT) to /dev/sdd.
 The operation has completed successfully.
 ```
+```
+# fsck.ext4 -f /dev/sdd2
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 3A: Optimizing directories
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+
+rootfs: ***** FILE SYSTEM WAS MODIFIED *****
+rootfs: 12666/65536 files (0.1% non-contiguous), 175032/262144 blocks
+```
