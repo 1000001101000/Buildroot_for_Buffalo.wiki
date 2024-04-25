@@ -1,6 +1,11 @@
 blank
 
-
+```
+# dd if=output/images/usb.img of=/dev/sdd bs=4k
+313344+0 records in
+313344+0 records out
+1283457024 bytes (1.3 GB, 1.2 GiB) copied, 30.4988 s, 42.1 MB/s
+```
 
 ```
 # gdisk /dev/sdd
