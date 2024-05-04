@@ -1,15 +1,25 @@
 # Summary
 Profile for creating a lightweight firmware for Intel Atom based Terastations using the current mainline kernel. My main use case has been creating a firmware that can boot from a cheap USB drive with built in support for iSCSI, ZFS, Docker, etc. 
 
-# Installation procedure
+Since these devices work like normal PCs and the images are based on mainline Linux it's relatively simple customize.
 
+Notes
+* Uses Buildroot's current default mainline kernel 
+* Includes customizations from my "Debian on Intel Terastations" project.
+* Uses SYSLINUX bootloader
+* Uses SystemD Init system.
+
+# Installation procedure
+The current build process outputs a disk image `usb.img` which contains a small boot partition with the bootloader and kernel files and a larger partition with the ext4 filesystem. Which can be written directly to a USB disk.
 
 ```
-# dd if=output/images/usb.img of=/dev/sdd bs=4k
+# dd if=output/images/usb.img of=/dev/sdd bs=4k 
 313344+0 records in
 313344+0 records out
 1283457024 bytes (1.3 GB, 1.2 GiB) copied, 30.4988 s, 42.1 MB/s
 ```
+
+This will leave the secondary GPT header earlier on the disk that it's supposed to be. I haven't seen this cause any issues for these devices though lots of ARM devices would refuse to boot with it like that and it's probably bad practice to leave it like that. Either before putting the disk in the device or even after you can correct this by simply writing out the partition table with `gdisk` .
 
 ```
 # gdisk /dev/sdd
@@ -49,17 +59,4 @@ PARTITIONS!!
 Do you want to proceed? (Y/N): y
 OK; writing new GUID partition table (GPT) to /dev/sdd.
 The operation has completed successfully.
-```
-```
-# fsck.ext4 -f /dev/sdd2
-e2fsck 1.47.0 (5-Feb-2023)
-Pass 1: Checking inodes, blocks, and sizes
-Pass 2: Checking directory structure
-Pass 3: Checking directory connectivity
-Pass 3A: Optimizing directories
-Pass 4: Checking reference counts
-Pass 5: Checking group summary information
-
-rootfs: ***** FILE SYSTEM WAS MODIFIED *****
-rootfs: 12666/65536 files (0.1% non-contiguous), 175032/262144 blocks
 ```
