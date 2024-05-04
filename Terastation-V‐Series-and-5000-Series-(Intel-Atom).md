@@ -1,4 +1,8 @@
-blank
+# Summary
+Profile for creating a lightweight firmware for Intel Atom based Terastations using the current mainline kernel. My main use case has been creating a firmware that can boot from a cheap USB drive with built in support for iSCSI, ZFS, Docker, etc. 
+
+# Installation procedure
+
 
 ```
 # dd if=output/images/usb.img of=/dev/sdd bs=4k
