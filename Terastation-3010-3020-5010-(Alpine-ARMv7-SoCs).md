@@ -172,8 +172,7 @@ ubiformat: formatting eraseblock 3311 -- 100 % complete
 ```
 Then boot back into uboot, create the custom boot command and put it after HDDBOOT in the boot order:
 ```
-ALPINE_DB> setenv customboot 'setenv boot_from ubi;run bootargsbnas;setenv bootargs ubi.mtd=5 root=ubi0 rootfstype=ubifs pci=pcie_bus_perf console=ttyS0,115200 panic=5 ${buffaloargs};setenv mtdparts mtdparts=nand_flash:196M(mask),828M(rootfs);ubi pa
-rt nand0,1;ubifsmount ubi0;ubifsload $loadaddr boot/${kernel_filename};ubifsload $loadaddr_dt boot/${dt_filename};fdt addr $loadaddr_dt;bootm $loadaddr - $fdtaddr'
+ALPINE_DB> setenv customboot 'setenv boot_from ubi;run bootargsbnas;setenv bootargs ubi.mtd=5 root=ubi0 rootfstype=ubifs pci=pcie_bus_perf console=ttyS0,115200 panic=5 ${buffaloargs};setenv mtdids nand0=nand_flash;setenv mtdparts mtdparts=nand_flash:196M(mask),828M(rootfs);ubi part nand0,1;ubifsmount ubi0;ubifsload $loadaddr boot/${kernel_filename};ubifsload $loadaddr_dt boot/{dt_filename};fdt addr $loadaddr_dt;bootm $loadaddr - $fdtaddr'
 ALPINE_DB> printenv bootorder
 bootorder=hddboot ubiboot fastboot
 ALPINE_DB> setenv bootorder "hddboot customboot ubiboot fastboot"
