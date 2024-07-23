@@ -163,27 +163,50 @@ Once you test out the image via HDDBOOT you can write it to the NAND and boot fr
 
 Note: the `ubifsload` commands were added in a later firmware version of these devices, if it is not present update the devices firmware before proceeding. 
 
-There appear to be a few variations of these devices, some of which have a different NAND chip, if writing the image fails you may need to rebuild the UBI image with the proper page size:
+There appear to be a few variations of these devices, some of which have a different NAND chip, these steps should work for them all by letting the UBI utilities handle detecting proper settings on the fly.
 
-`NAND device: Manufacturer ID: 0x01, Chip ID: 0xa3 (AMD/Spansion S34MS08G2), 1024MiB, page size: 2048, OOB size: 128`
 
-`NAND device: Manufacturer ID: 0x2c, Chip ID: 0xa3 (Micron MT29F8G08ABBCAH4), 1024MiB, page size: 4096, OOB size: 224`
-
-The logical erase block size is most easily determined by attaching the stock firmware's partition:
+To write the rootfs using the included squashfs copy to mtd5 (overwriting the recovery copy of the stock rootfs)
 ```
+# mkdir /mnt/install
+# mount -o loop /boot/rootfs.squashfs /mnt/install/
+# ubiformat /dev/mtd5
+ubiformat: mtd5 (nand), size 868220928 bytes (828.0 MiB), 6624 eraseblocks of 131072 bytes (128.0 KiB), min. I/O size 2048 bytes
+libscan: scanning eraseblock 6623 -- 100 % complete  
+ubiformat: 6624 eraseblocks have valid erase counter, mean value is 4
+ubiformat: formatting eraseblock 6623 -- 100 % complete
 # ubiattach -m 5  
-UBI device number 0, total 6624 LEBs (841089024 bytes, 802.1 MiB), available 0 LEBs (0 bytes), LEB size 126976 bytes (124.0 KiB)
-```
-
-
-First write the included `rootfs.ubi` to mtd5 (overwriting the recovery copy of the stock rootfs)
-```
-# ubiformat /dev/mtd5 -f /boot/rootfs.ubi
-ubiformat: mtd5 (nand), size 868220928 bytes (828.0 MiB), 3312 eraseblocks of 262144 bytes (256.0 KiB), min. I/O size 4096 bytes
-libscan: scanning eraseblock 3311 -- 100 % complete  
-ubiformat: 3312 eraseblocks have valid erase counter, mean value is 4
-ubiformat: flashing eraseblock 1232 -- 100 % complete  
-ubiformat: formatting eraseblock 3311 -- 100 % complete
+UBI device number 0, total 6624 LEBs (841089024 bytes, 802.1 MiB), available 6460 LEBs (820264960 bytes, 782.2 MiB), LEB size 126976 bytes (124.0 KiB)
+# ubimkvol /dev/ubi0 -m -N rootfs
+Set volume size to 820264960
+Volume ID 0, size 6460 LEBs (820264960 bytes, 782.2 MiB), LEB size 126976 bytes (124.0 KiB), dynamic, name "rootfs", alignment 1
+# mkfs.ubifs -v -d /mnt/install/ /dev/ubi0_0 
+mkfs.ubifs
+        root:         /mnt/install/
+        min_io_size:  2048
+        leb_size:     126976
+        max_leb_cnt:  6460
+        output:       /dev/ubi0_0
+        jrn_size:     8388608
+        reserved:     0
+        compr:        lzo
+        keyhash:      r5
+        fanout:       8
+        orph_lebs:    1
+        space_fixup:  0
+        selinux file: (null)
+mkfs.ubifs: UBI volume is not empty.  Format anyways? (y/N) y
+        super lebs:   1
+        master lebs:  2
+        log_lebs:     5
+        lpt_lebs:     2
+        orph_lebs:    1
+        main_lebs:    2797
+        gc lebs:      1
+        index lebs:   40
+        leb_cnt:      2808
+        UUID:         0FC72AA7-8719-45F9-B3F4-CE1692DD15FA
+Success!
 ```
 Then boot back into uboot, create the custom boot command and put it after HDDBOOT in the boot order:
 ```
