@@ -170,8 +170,10 @@ There appear to be a few variations of these devices, some of which have a diffe
 `NAND device: Manufacturer ID: 0x2c, Chip ID: 0xa3 (Micron MT29F8G08ABBCAH4), 1024MiB, page size: 4096, OOB size: 224`
 
 The logical erase block size is most easily determined by attaching the stock firmware's partition:
-```# ubiattach -m 5  
-UBI device number 0, total 6624 LEBs (841089024 bytes, 802.1 MiB), available 0 LEBs (0 bytes), LEB size 126976 bytes (124.0 KiB)```
+```
+# ubiattach -m 5  
+UBI device number 0, total 6624 LEBs (841089024 bytes, 802.1 MiB), available 0 LEBs (0 bytes), LEB size 126976 bytes (124.0 KiB)
+```
 
 
 First write the included `rootfs.ubi` to mtd5 (overwriting the recovery copy of the stock rootfs)
