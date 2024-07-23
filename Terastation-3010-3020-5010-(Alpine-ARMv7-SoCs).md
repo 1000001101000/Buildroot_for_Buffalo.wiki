@@ -161,6 +161,15 @@ ALPINE_DB>
 ## NAND Boot
 Once you test out the image via HDDBOOT you can write it to the NAND and boot from it that way.
 
+Note: the `ubifsload` commands were added in a later firmware version of these devices, if it is not present update the devices firmware before proceeding. 
+
+There appear to be a few variations of these devices, some of which have a different NAND chip, if writing the image fails you may need to rebuild the UBI image with the proper page size:
+
+`NAND device: Manufacturer ID: 0x01, Chip ID: 0xa3 (AMD/Spansion S34MS08G2), 1024MiB, page size: 2048, OOB size: 128`
+
+`NAND device: Manufacturer ID: 0x2c, Chip ID: 0xa3 (Micron MT29F8G08ABBCAH4), 1024MiB, page size: 4096, OOB size: 224`
+
+
 First write the included `rootfs.ubi` to mtd5 (overwriting the recovery copy of the stock rootfs)
 ```
 # ubiformat /dev/mtd5 -f /boot/rootfs.ubi
