@@ -214,11 +214,19 @@ Starting sysinit runlevel
 ```
 
 ```
-usb start
-fatload usb 0:1 $kernel_loadaddr uimage-generic.buffalo
-fatload usb 0:1 $fdt_loadaddr rtd-119x-nas-rescue.dtb
-fatload usb 0:1 $rootfs_loadaddr uInitrd-generic.buffalo
-bootm $kernel_loadaddr $rootfs_loadaddr $fdt_loadaddr
+Realtek> env set bootcmd "bootr u"
+Realtek> env save
+Saving Environment to FACTORY...
+[ENV] Writing to Factory... 
+[FAC] factory_save: NAND
+[rtk_write_ecc_page] entry... 
+[rtk_write_ecc_page] entry... 
+[rtk_write_ecc_page] entry... 
+[rtk_write_ecc_page] entry... 
+[rtk_write_ecc_page] entry... 
+
+[FAC] Save to nand  OK
+done
 ```
 
 ```
