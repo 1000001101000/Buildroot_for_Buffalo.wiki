@@ -1,5 +1,10 @@
 # Installation Procedure
 
+## Specify Device
+Before 
+![image](https://github.com/user-attachments/assets/1d693aee-1781-4b02-8176-92a5ea5071b2)
+
+
 ## HDD Boot
 Like with most Buffalo devices the bootloader scans the “Partition #1” on each drive looking for an ext3 filesystem with the appropriate boot files to load.
 
