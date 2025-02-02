@@ -33,6 +33,13 @@ mtd3: 1e000000 00020000 "rootfs"
 ```
 start by mounting the boot volume and copy in the new boot files:
 ```
-
+# ubiattach -m 2
+UBI device number 0, total 256 LEBs (32505856 bytes, 31.0 MiB), available 0 LEBs (0 bytes), LEB size 126976 bytes (124.0 KiB)
+# mount /dev/ubi
+# mount /dev/ubi0_1 /mnt/boot
+# cp -v /boot/*.buffalo /mnt/boot/
+'/boot/initrd.buffalo' -> '/mnt/boot/initrd.buffalo'
+'/boot/uImage.buffalo' -> '/mnt/boot/uImage.buffalo'
+# umount /mnt/boot/
 ```
 
