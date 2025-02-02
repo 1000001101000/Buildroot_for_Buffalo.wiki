@@ -1,7 +1,8 @@
 # Installation Procedure
 
 ## Specify Device
-Before 
+To select the target device run `make menuconfig` then input the name of the model's device-tree (without the file extension) into `kernel->In-tree Device Tree Source file names`
+ 
 ![image](https://github.com/user-attachments/assets/1d693aee-1781-4b02-8176-92a5ea5071b2)
 
 
