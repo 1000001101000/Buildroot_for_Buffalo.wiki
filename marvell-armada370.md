@@ -7,9 +7,9 @@ To select the target device run `make menuconfig` then input the name of the mod
 
 
 ## HDD Boot
-Like with most Buffalo devices the bootloader scans the “Partition #1” on each drive looking for an ext3 filesystem with the appropriate boot files to load.
+Like with most Buffalo devices the bootloader scans the “Partition #1” on each drive looking for an ext3 filesystem with the appropriate boot files to load. These devices all default to booting from SATA so booting the new image should be as easy as writing the image to a disk and loading it into the device.
 
-The build process generates `disk.img` which can be written directly to a sata disk via USB adapter etc as well as a `rootfs.ext3` and `boot.ext3` which can be written to a drive with appropriate partitions if you want to make manual partition adjustments. 
+The build process generates `disk.img` which can be written directly to a sata disk via USB adapter etc as well as a `rootfs.ext3` and `boot.ext3` which can be written to a drive with appropriate partitions if you want to make manual partition adjustments or use raid (more on that later). 
 
 ```
 # dd if=output/images/disk.img of=/dev/sdx bs=4k
@@ -20,5 +20,19 @@ The build process generates `disk.img` which can be written directly to a sata d
 
 
 ## NAND Boot
+For devices that have onboard NAND (usually the ones that were sold without drives) it's relatively easy to set these up to use the onboard NAND to hold the OS. This is because the devices come configured to boot from NAND if HDDBOOT fails, we just need to replace the stock recovery OS and boot files with our custom ones. 
 
+first make sure the NAND partitions show up and have the expected device names:
+``` 
+# cat /proc/mtd 
+dev:    size   erasesize  name
+mtd0: 000f0000 00010000 "u-boot"
+mtd1: 00010000 00010000 "u-boot-env"
+mtd2: 02000000 00020000 "boot"
+mtd3: 1e000000 00020000 "rootfs"
+```
+start by mounting the boot volume and copy in the new boot files:
+```
+
+```
 
