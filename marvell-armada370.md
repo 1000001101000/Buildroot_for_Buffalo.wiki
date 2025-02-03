@@ -75,5 +75,6 @@ mkfs.ubifs: UBI volume is not empty.  Format anyways? (y/N) y
         leb_cnt:      2806
         UUID:         779A2028-19D8-4092-9A98-DC8C13BF8D86
 Success!
+# umount /mnt/install
 ```
 
