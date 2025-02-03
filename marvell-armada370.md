@@ -43,3 +43,37 @@ UBI device number 0, total 256 LEBs (32505856 bytes, 31.0 MiB), available 0 LEBs
 # umount /mnt/boot/
 ```
 
+```
+# mkdir /mnt/install
+# mount -o loop /boot/rootfs.squashfs /mnt/install/
+# ubiattach -m 3
+UBI device number 1, total 3832 LEBs (486572032 bytes, 464.0 MiB), available 0 LEBs (0 bytes), LEB size 126976 bytes (124.0 KiB)
+# mkfs.ubifs -v -d /mnt/install /dev/ubi1_1 
+mkfs.ubifs
+        root:         /mnt/install/
+        min_io_size:  2048
+        leb_size:     126976
+        max_leb_cnt:  3790
+        output:       /dev/ubi1_1
+        jrn_size:     8388608
+        reserved:     0
+        compr:        lzo
+        keyhash:      r5
+        fanout:       8
+        orph_lebs:    1
+        space_fixup:  0
+        selinux file: (null)
+mkfs.ubifs: UBI volume is not empty.  Format anyways? (y/N) y
+        super lebs:   1
+        master lebs:  2
+        log_lebs:     5
+        lpt_lebs:     2
+        orph_lebs:    1
+        main_lebs:    2795
+        gc lebs:      1
+        index lebs:   41
+        leb_cnt:      2806
+        UUID:         779A2028-19D8-4092-9A98-DC8C13BF8D86
+Success!
+```
+
