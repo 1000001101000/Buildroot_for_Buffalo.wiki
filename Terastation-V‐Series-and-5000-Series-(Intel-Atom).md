@@ -60,3 +60,5 @@ Do you want to proceed? (Y/N): y
 OK; writing new GUID partition table (GPT) to /dev/sdd.
 The operation has completed successfully.
 ```
+
+
