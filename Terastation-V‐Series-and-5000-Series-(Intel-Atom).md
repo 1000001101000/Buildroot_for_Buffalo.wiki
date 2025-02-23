@@ -10,10 +10,10 @@ Notes
 * Uses SystemD Init system.
 
 # Installation procedure
-The current build process outputs a disk image `usb.img` which contains a small boot partition with the bootloader and kernel files and a larger partition with the ext4 filesystem. Which can be written directly to a USB disk.
+The current build process outputs a disk image `disk.img` which contains a small boot partition with the bootloader and kernel files and a larger partition with the ext4 filesystem. This can be written directly to a sata or USB disk.
 
 ```
-# dd if=output/images/usb.img of=/dev/sdd bs=4k 
+# dd if=output/images/disk.img of=/dev/sdd bs=4k 
 313344+0 records in
 313344+0 records out
 1283457024 bytes (1.3 GB, 1.2 GiB) copied, 30.4988 s, 42.1 MB/s
