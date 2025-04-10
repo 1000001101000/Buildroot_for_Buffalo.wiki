@@ -15,7 +15,6 @@ Notes
 
 Warnings
 * Using an older kernel like this mean’s using the filesystem’s of that era. I recommend using XFS since EXT4 and BTRFS were much less mature back then.
-* I’ve included the patches/etc to make ZFS compile and run… however, the ZFS project doesn’t recommend using it on 32-bit systems much less with my sketchy patches. I don’t recommend using it beyond for experimentation.
 
 # Installation Procedure
 
@@ -112,60 +111,9 @@ There appear to be a few variations of these devices, some of which have a diffe
 
 To write the rootfs using the included squashfs copy to mtd5 (overwriting the recovery copy of the stock rootfs)
 ```
-# mkdir /mnt/install
-# mount -o loop /boot/rootfs.squashfs /mnt/install/
-# ubiformat /dev/mtd5
-ubiformat: mtd5 (nand), size 868220928 bytes (828.0 MiB), 6624 eraseblocks of 131072 bytes (128.0 KiB), min. I/O size 2048 bytes
-libscan: scanning eraseblock 6623 -- 100 % complete  
-ubiformat: 6624 eraseblocks have valid erase counter, mean value is 4
-ubiformat: formatting eraseblock 6623 -- 100 % complete
-# ubiattach -m 5  
-UBI device number 0, total 6624 LEBs (841089024 bytes, 802.1 MiB), available 6460 LEBs (820264960 bytes, 782.2 MiB), LEB size 126976 bytes (124.0 KiB)
-# ubimkvol /dev/ubi0 -m -N rootfs
-Set volume size to 820264960
-Volume ID 0, size 6460 LEBs (820264960 bytes, 782.2 MiB), LEB size 126976 bytes (124.0 KiB), dynamic, name "rootfs", alignment 1
-# mkfs.ubifs -v -d /mnt/install/ /dev/ubi0_0 
-mkfs.ubifs
-        root:         /mnt/install/
-        min_io_size:  2048
-        leb_size:     126976
-        max_leb_cnt:  6460
-        output:       /dev/ubi0_0
-        jrn_size:     8388608
-        reserved:     0
-        compr:        lzo
-        keyhash:      r5
-        fanout:       8
-        orph_lebs:    1
-        space_fixup:  0
-        selinux file: (null)
-mkfs.ubifs: UBI volume is not empty.  Format anyways? (y/N) y
-        super lebs:   1
-        master lebs:  2
-        log_lebs:     5
-        lpt_lebs:     2
-        orph_lebs:    1
-        main_lebs:    2797
-        gc lebs:      1
-        index lebs:   40
-        leb_cnt:      2808
-        UUID:         0FC72AA7-8719-45F9-B3F4-CE1692DD15FA
-Success!
+
 ```
-Then boot back into uboot, create the custom boot command and put it after HDDBOOT in the boot order:
-```
-ALPINE_DB> setenv customboot 'setenv boot_from ubi;run bootargsbnas;setenv bootargs ubi.mtd=5 root=ubi0 rootfstype=ubifs pci=pcie_bus_perf console=ttyS0,115200 panic=5 ${buffaloargs};setenv mtdids nand0=nand_flash;setenv mtdparts mtdparts=nand_flash:196M(mask),828M(rootfs);ubi part nand0,1;ubifsmount ubi0;ubifsload $loadaddr boot/${kernel_filename};ubifsload $loadaddr_dt boot/{dt_filename};fdt addr $loadaddr_dt;bootm $loadaddr - $fdtaddr'
-ALPINE_DB> printenv bootorder
-bootorder=hddboot ubiboot fastboot
-ALPINE_DB> setenv bootorder "hddboot customboot ubiboot fastboot"
-ALPINE_DB> printenv bootorder                                    
-bootorder=hddboot customboot ubiboot fastboot
-ALPINE_DB> saveenv
-Saving Environment to SPI Flash...
-SF: Detected MX25U12835F with page size 256 Bytes, erase size 4 KiB, total 16 MiB
-Erasing SPI flash...Writing to SPI flash...done
-Valid environment: 2
-```
+
 Now you should be able to remove the boot drive and have it boot from the NAND.
 
 You can repeat these steps to update the image in the future.
