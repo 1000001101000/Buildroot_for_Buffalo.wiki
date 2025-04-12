@@ -16,24 +16,8 @@ $ sudo dd if=output/images/disk.img of=/dev/sdx bs=4k
 1488977920 bytes (1.5 GB, 1.4 GiB) copied, 0.428306 s, 3.5 GB/s
 ```
 
-Connect to the serial console and interrupt a normal boot by pressing 'ESC'
 
 ```
-Checking default environment
-Hit Esc or Tab key to enter console mode or rescue linux:  0 
-Press Esc Key
-
-Enter console mode, disable watchdog ...
-
-Buffalo> 
-```
-Plug in the USB device and boot by loading the boot files into memory and booting with "booti"
-```
-usb start
-fatload usb 0:1 $rootfs_loadaddr initrd.gz
-fatload usb 0:1 $fdt_loadaddr rtd1619-ls710.dtb
-fatload usb 0:1 $kernel_loadaddr Image
-booti $kernel_loadaddr - $fdt_loadaddr
 ```
 
 ```
