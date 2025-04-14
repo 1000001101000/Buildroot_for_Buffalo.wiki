@@ -7,7 +7,7 @@ Custom firmware image for the LS700 which can be booted into from a USB device u
 # Installation Procedure
 
 ## Boot from USB
-Write the disk image to a USB device. 
+Write the disk image to a USB device. In my testing only a few of my USB drives are actually recognized by the device and I haven't been able to determine a pattern. If one doesn't work it's worth trying again with a different one. 
 
 ```
 $ sudo dd if=output/images/disk.img of=/dev/sdx bs=4k
@@ -16,9 +16,7 @@ $ sudo dd if=output/images/disk.img of=/dev/sdx bs=4k
 1488977920 bytes (1.5 GB, 1.4 GiB) copied, 0.428306 s, 3.5 GB/s
 ```
 
-
-```
-```
+Insert the USB3 port and hold the "Function" button on the front when powering on the device to have the device attempt a USB recovery boot and boot the new image.
 
 ```
  * Starting /etc/init.d/S79r8152
@@ -38,6 +36,7 @@ Welcome to Buildroot
 buildroot login: 
 
 ```
+
 
 ## Make persistent by writing to eMMC
 NOTE: messing with the eMMC could probably brick your device. Typos or incomplete copy/paste of the commands below could have irreversible effects. Please be careful.
